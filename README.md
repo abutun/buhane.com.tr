@@ -57,6 +57,8 @@ Static bilingual company website for Buhane Information Technologies. The site p
 .
 |-- index.html                   # English landing page
 |-- tr/index.html                # Turkish landing page
+|-- status/                      # Public monitoring dashboard and shared API client
+|-- tr/status/index.html         # Turkish status page
 |-- styles.css                   # Shared visual system
 |-- script.js                    # Shared browser interactions
 |-- images/                      # Logos, service images, icons, and product assets
@@ -77,6 +79,39 @@ Then open:
 
 - English: http://localhost:8000/
 - Turkish: http://localhost:8000/tr/
+
+## System Status
+
+The bilingual status dashboard lives at `/status/` and `/tr/status/`. It reads the
+unauthenticated Cosmic Meta public status API directly in production, refreshes
+every 60 seconds, and separates API/renderer services from websites. Daily bars,
+timestamps and selected 1/7/30-day windows use UTC. Uptime describes observed
+checks only; coverage is displayed beside it. Unknown history is never filled
+with operational data. Failed requests preserve a visibly dated last response;
+snapshots older than three minutes are marked stale.
+
+The API intentionally does not allow localhost CORS. For a live-data local
+preview, use the loopback-only helper instead of the generic static server:
+
+```bash
+python3 scripts/preview_status.py --port 8767
+```
+
+Open `http://127.0.0.1:8767/status/` or `http://127.0.0.1:8767/tr/status/`.
+The helper rewrites the API base only in the served status HTML and proxies only
+the documented read-only public status paths to the fixed HTTPS origin. It is
+not a production backend; publish the static files normally. No API key or
+runtime secret is needed. The monitoring API shares the monitored server, so
+whole-server outages are not independently observed by this dashboard.
+
+Validation:
+
+```bash
+python3 -m unittest discover -s scripts/tests
+node --test scripts/tests/status_model.test.mjs
+```
+
+API contract: `../cosmic-meta-api/docs/public-status-api.md`.
 
 ## Maintenance Notes
 

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buhane Sistem Durumu | Servisler ve Web Siteleri</title>
+    <meta name="description" content="Buhane servisleri ve web siteleri için güncel erişilebilirlik, gözlenen uptime, yanıt süreleri ve son kesintiler. Cosmic Meta API'den canlı izleme verileri.">
+    <link rel="canonical" href="https://buhane.com.tr/tr/status/">
+    <link rel="alternate" hreflang="en" href="https://buhane.com.tr/status/">
+    <link rel="alternate" hreflang="tr" href="https://buhane.com.tr/tr/status/">
+    <link rel="alternate" hreflang="x-default" href="https://buhane.com.tr/status/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Buhane">
+    <meta property="og:title" content="Buhane Sistem Durumu | Servisler ve Web Siteleri">
+    <meta property="og:description" content="Buhane servisleri ve web siteleri için güncel erişilebilirlik, gözlenen uptime, yanıt süreleri ve son kesintiler.">
+    <meta property="og:url" content="https://buhane.com.tr/tr/status/">
+    <meta property="og:image" content="https://buhane.com.tr/images/logo.png">
+    <link rel="icon" href="/images/favicon.png">
+    <link rel="stylesheet" href="/styles.css?v=20261002-leaselore">
+    <link rel="stylesheet" href="/status/status.css?v=20261008">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://buhane.com.tr/#organization","name":"Buhane Bilgi Teknolojileri","url":"https://buhane.com.tr/"},{"@type":"WebPage","@id":"https://buhane.com.tr/tr/status/#webpage","url":"https://buhane.com.tr/tr/status/","name":"Buhane Sistem Durumu","description":"Buhane servisleri ve web siteleri için güncel erişilebilirlik, gözlenen uptime, yanıt süreleri ve kesintiler.","inLanguage":"tr","publisher":{"@id":"https://buhane.com.tr/#organization"}}]}</script>
+    <script type="module" src="/status/status.mjs?v=20261008"></script>
+</head>
+<body class="status-page" data-status-api="https://api.cosmicmeta.io/public">
+    <header class="status-header">
+        <div class="container">
+            <a class="logo" href="/tr/" aria-label="Buhane ana sayfa"><img src="/images/logo-dark.png" alt="Buhane" width="132" height="45"></a>
+            <nav aria-label="Ana gezinme"><a href="/tr/">Ana sayfa</a><a href="/tr/urunler/">Ürünler</a><a href="/tr/status/" aria-current="page">Durum</a></nav>
+            <a class="status-language" href="/status/" lang="en" aria-label="English">EN</a>
+        </div>
+    </header>
+    <main class="container status-main" id="status-main">
+        <div class="status-heading">
+            <h1>Sistem durumu</h1>
+            <div class="status-update"><div><p id="last-updated">Henüz veri alınmadı</p><p id="next-update">İzlemeye bağlanılıyor</p></div><button class="icon-button" id="refresh-status" type="button" aria-label="Durumu yenile" title="Durumu yenile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg></button></div>
+        </div>
+        <div class="status-banner" id="status-banner" data-state="UNKNOWN" role="status" aria-live="polite"><span class="status-dot" aria-hidden="true"></span><strong id="overall-status">Sistem durumu kontrol ediliyor</strong><p id="overall-message">İlk izleme verisi bekleniyor.</p></div>
+        <div class="status-error" id="fetch-error" role="alert" hidden></div>
+        <dl class="status-counts" aria-label="İzlenen hedef sayıları"><div><dt id="count-total">&mdash;</dt><dd>Hedef</dd></div><div><dt id="count-up">&mdash;</dt><dd>Çalışıyor</dd></div><div><dt id="count-down">&mdash;</dt><dd>Kesinti</dd></div><div><dt id="count-unknown">&mdash;</dt><dd>Bilinmiyor</dd></div></dl>
+        <div class="status-toolbar">
+            <div class="status-tabs" role="tablist" aria-label="Hedef kategorisi"><button id="tab-services" type="button" role="tab" aria-selected="true" aria-controls="monitor-panel" data-tab="services">Servisler <span id="services-total">&mdash;</span></button><button id="tab-websites" type="button" role="tab" aria-selected="false" aria-controls="monitor-panel" tabindex="-1" data-tab="websites">Web siteleri <span id="websites-total">&mdash;</span></button></div>
+            <div class="status-filters"><label class="status-search"><span class="sr-only">Hedeflerde ara</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="monitor-search" type="search" placeholder="Hedeflerde ara" autocomplete="off"></label><label><span class="sr-only">Geçmiş aralığı</span><select id="history-window"><option value="30">Son 30 gün</option><option value="7">Son 7 gün</option><option value="1">Bugün</option></select></label></div>
+        </div>
+        <div class="status-history-note"><p>Uptime yalnızca gözlenen kontrolleri, kapsam ise seçilen dönemin ne kadarının izlendiğini gösterir.</p><div class="status-legend"><span><i data-state="UP"></i>Erişilebilir</span><span><i data-state="DOWN"></i>Kesinti</span><span><i data-state="UNKNOWN"></i>Veri yok</span></div></div>
+        <section id="monitor-panel" role="tabpanel" aria-labelledby="tab-services" tabindex="0" aria-busy="true"><div class="monitor-columns" aria-hidden="true"><span>Servis</span><span>Durum</span><div><span>Uptime</span><span>Kapsam</span><span>Yanıt</span></div></div><div id="monitor-list"><p class="status-empty">Hedefler yükleniyor&hellip;</p></div><p class="status-list-note" id="list-note"></p></section>
+        <section class="status-incidents" aria-labelledby="incidents-heading"><div class="status-section-heading"><h2 id="incidents-heading">Son kesintiler</h2><p id="incidents-updated"></p></div><div id="incident-list"><p class="status-empty">Kesinti verisi bekleniyor&hellip;</p></div><button class="status-more" id="more-incidents" type="button" hidden>Daha fazla kesinti</button></section>
+        <aside class="status-method"><h2>Ölçümler hakkında</h2><p>Günlük geçmiş ve zamanlar UTC kullanır. Bugünün çubuğu kısmi veridir. Bilinmeyen günlerde erişilebilirlik doğrulanmamıştır; gözlenmeyen aralıklar uptime hesabına katılmaz.</p><p>Durum API'si, izlenen servislerle aynı altyapıyı kullanır. Altyapı erişilemez olduğunda izleme verisine de ulaşılamayabilir. Bu sayfa tüm sunucu kesintilerini bağımsız olarak ölçmez.</p><a href="https://api.cosmicmeta.io/public/status?days=30" target="_blank" rel="noopener noreferrer">Public durum verisi</a></aside>
+        <noscript><p class="status-error">Canlı izleme verisi için JavaScript gereklidir. <a href="https://api.cosmicmeta.io/public/status?days=30">Public JSON yanıtını görüntüleyin</a>.</p></noscript>
+    </main>
+    <footer class="status-footer"><div class="container"><span>Buhane Bilgi Teknolojileri</span><a href="mailto:info@buhane.com.tr">info@buhane.com.tr</a><span>Tüm zamanlar UTC</span></div></footer>
+    <div class="history-tooltip" id="history-tooltip" role="tooltip" hidden></div>
+    <dialog id="monitor-dialog" aria-labelledby="detail-title"><div class="dialog-heading"><div><p id="detail-type"></p><h2 id="detail-title">Hedef ayrıntısı</h2></div><button class="icon-button" id="close-detail" type="button" aria-label="Hedef ayrıntısını kapat" title="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18m0-12 12 12"/></svg></button></div><div id="detail-content"></div></dialog>
+</body>
+</html>

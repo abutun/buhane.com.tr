@@ -1656,6 +1656,8 @@ class PortfolioValidator:
                     "/tr/",
                     "/products/",
                     "/tr/urunler/",
+                    "/status/",
+                    "/tr/status/",
                     *detail_routes,
                 ],
                 "robots_url": "https://buhane.com.tr/robots.txt",

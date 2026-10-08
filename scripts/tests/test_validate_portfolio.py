@@ -501,7 +501,9 @@ class PortfolioValidatorTests(unittest.TestCase):
         )
         contract = validator._source_contract("buhane", manifest["properties"]["buhane"])
 
-        self.assertEqual(32, len(contract["canonical_routes"]))
+        self.assertEqual(34, len(contract["canonical_routes"]))
+        self.assertIn("/status/", contract["canonical_routes"])
+        self.assertIn("/tr/status/", contract["canonical_routes"])
         self.assertEqual("https://buhane.com.tr/robots.txt", contract["robots_url"])
         self.assertEqual("https://buhane.com.tr/sitemap.xml", contract["sitemap_url"])
         self.assertEqual(28, len(contract["product_detail_routes"]))
