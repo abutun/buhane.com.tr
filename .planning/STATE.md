@@ -4,10 +4,10 @@ milestone: v1.0
 current_phase: 1
 current_phase_name: Planning and Repository Baseline
 status: planning
-stopped_at: Completed quick task 261002-to7 to fix LeaseLore product-map label visibility
-last_updated: "2026-10-02T18:24:10Z"
-last_activity: 2026-10-02
-last_activity_desc: Completed quick task 261002-to7; versioned homepage CSS restores visible LeaseLore map labels
+stopped_at: Completed quick task 261008-ojk to add bilingual public status dashboard
+last_updated: "2026-10-08T15:22:14Z"
+last_activity: 2026-10-08
+last_activity_desc: Completed quick task 261008-ojk; public monitoring dashboard verified locally without deployment
 progress:
   total_phases: 5
   completed_phases: 1
@@ -30,7 +30,7 @@ See: .planning/PROJECT.md (updated 2026-10-02)
 Phase: 1 — Planning and Repository Baseline
 Plan: Not started
 Status: Ready to plan
-Last activity: 2026-10-02 - Completed quick task 261002-to7: fixed LeaseLore product-map label visibility
+Last activity: 2026-10-08 - Completed quick task 261008-ojk: added bilingual public status dashboard
 
 Progress: [██████████] 100%
 
@@ -77,6 +77,7 @@ Recent decisions affecting current work:
 - [Quick 260919-hlw]: Mintropolis extends the current inventory to 30 canonical routes and 13 products: 4 apps, 5 games and 4 platforms/publications. It is a public-beta WebApplication at mintropolis.io, distinct from the The Cosmic Meta publication. Cosmicmeta.io provides creative context, not a second added product.
 - [Quick 261002-suw]: LeaseLore extends the current inventory to 32 canonical routes and 14 products: 5 apps, 5 games and 4 platforms/publications. Its Android release and iOS early-access request are distinct; no public iOS store release is claimed. Uncommitted Mintropolis work remains preserved.
 - [Quick 261002-to7]: Both homepage CSS references are versioned to avoid a cached pre-LeaseLore map layout. LeaseLore's existing name and App/Uygulama labels are visible at all seven tested viewport widths; product counts and destinations remain unchanged.
+- [Quick 261008-ojk]: Two localized status routes extend the canonical inventory to 34 routes without changing the 14 products. The public overview supplies all monitors, separated into API/renderer services and websites. Unknown/stale availability and limited observation coverage are explicitly distinguished from confirmed uptime. Localhost CORS is handled only by a loopback preview proxy; production remains static and calls the HTTPS API directly.
 - [Phase 05]: Hive Due and Site Hesap expose separate ROW and Türkiye destinations while reusing the one https://hivedue.com/#product identity.
 - [Phase 05]: Static verification HTML remains at the hosting root but is excluded from the indexable source inventory.
 - [Phase 05]: The Cosmic Meta remains externally blocked; the three similarly named local directories are immutable non-source evidence. — No verified WordPress administration, deploy source, or hosting ownership maps those directories to the live property.
@@ -118,6 +119,7 @@ None yet.
 | 260919-hlw | Add Mintropolis public beta and synchronize the bilingual portfolio | 2026-09-19 | Not committed | Complete | [260919-hlw](./quick/260919-hlw-add-mintropolis-to-the-bilingual-portfol/) |
 | 261002-suw | Add LeaseLore and synchronize the bilingual portfolio | 2026-10-02 | Not committed | Complete | [261002-suw](./quick/261002-suw-add-leaselore-to-the-bilingual-portfolio/) |
 | 261002-to7 | Fix LeaseLore product-map label visibility | 2026-10-02 | 7918a76 | Complete | [261002-to7](./quick/261002-to7-fix-leaselore-product-map-label-visibili/) |
+| 261008-ojk | Add bilingual public status dashboard from Cosmic Meta API | 2026-10-08 | 245c547 | Complete | [261008-ojk](./quick/261008-ojk-build-bilingual-public-status-dashboard-/) |
 
 ## Deferred Items
 
@@ -129,6 +131,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-10-02T18:24:10Z
-Stopped at: Completed quick task 261002-to7; independent Phase 05 verification remains
+Last session: 2026-10-08T15:22:14Z
+Stopped at: Completed quick task 261008-ojk; deployment not requested and independent Phase 05 verification remains
 Resume file: None
