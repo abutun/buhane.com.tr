@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="How Shotidy handles photo and screenshot analysis, local storage, photo access, optional Firebase services and Android SDK diagnostics." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://buhane.com.tr/shotidy/privacy.html" />
+  <title>Shotidy: Screenshot Cleaner — Privacy policy · 隐私政策</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Shotidy<span>Photo &amp; Screenshot Cleaner</span></a>
+    <nav aria-label="Information pages"><a href="privacy.html" aria-current="page">Privacy</a><a href="support.html">Support</a><a href="delete-data.html">Delete data</a><a href="terms.html">Terms</a></nav>
+  </header>
+  <main id="main">
+    <nav aria-label="Language / 语言"><a href="#zh-CN" lang="zh-Hans" hreflang="zh-Hans">简体中文 · 隐私政策</a><a href="#en" hreflang="en">English · Privacy policy</a></nav>
+    <article id="en" lang="en">
+    <h1>Privacy policy</h1>
+    <p><strong>Shotidy: Screenshot Cleaner</strong><br />Developer: Buhane Information Technologies<br />AppGallery account: Cosmic Meta Digital<br /><!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--></p>
+    <p class="updated">Updated December 26, 2026</p>
+
+    <p class="lede">Shotidy compares the images you allow on your device so you can review clutter before confirming a cleanup.</p>
+    <section aria-labelledby="scope"><h2 id="scope">What this policy covers</h2>
+      <p>This policy covers Shotidy on iOS and Android. You can scan and review your library without sharing optional Firebase usage data or crash reports.</p>
+      <p>In AppGallery versions that display a privacy notice on first launch, you can read the policy offline before deciding. If you decline, the app closes without starting a scan, requesting permissions or initializing ML Kit or Firebase. If you agree, the choice is saved on your device. Photo access and optional diagnostics require separate choices. To withdraw this acceptance, clear Shotidy’s app storage in Android settings. This also clears local settings and scan history, without deleting library photos.</p>
+    </section>
+    <section aria-labelledby="photos"><h2 id="photos">Your photos, screenshots and recognized text</h2>
+      <p>Shotidy 1.1.0 scans screenshots. Starting with 1.2.0, you can also compare camera photos, downloaded images and other photos in your library. With full access, a scan covers the images available to Shotidy. With limited access, it covers only your selection. The scan starts when you request it. It excludes videos.</p>
+      <p>Shotidy uses local identifiers, thumbnails, dates, file sizes, dimensions and favorite status to find duplicates, compare similar images and protect important items. On iOS, edits, Live Photos and burst frames are compared using their current local previews and stay protected. Only eligible screenshots are checked for text and barcodes using Apple Vision on iOS or Google ML Kit on Android.</p>
+      <p>Shotidy does not upload photos, screenshots, thumbnails, or recognized text to its own servers. ML Kit’s image inputs and recognition outputs are processed on-device, not sent to Google. Your operating system or photo provider may separately synchronize your library or download cloud-backed items under your own account settings.</p>
+    </section>
+    <section aria-labelledby="local"><h2 id="local">What stays in app storage</h2>
+      <p>To avoid repeating completed scan work, Shotidy keeps a local index containing asset identifiers, modification dates, sizes, image fingerprints, review categories, confidence and protection flags, and reason codes. It also stores your safety settings, reminder preference, and the count, size, and date of your most recent cleanup.</p>
+      <p>Recognized text is not written to the scan index. Original images remain in your photo library. Local index entries for items no longer accessible are pruned during a later scan. You can remove app-held data by following the <a href="delete-data.html">data deletion instructions</a>.</p>
+    </section>
+    <section aria-labelledby="updates"><h2 id="updates">Store update checks</h2>
+      <p>When you open Shotidy, it can check for a newer version with the app store. On iOS, Shotidy sends Apple the app’s bundle identifier and store country. On Android, Google Play or the Huawei AppGallery Update SDK checks availability for the installed app. The store may process network, app and device information to handle these requests. To avoid repeated prompts, Shotidy stores the last offered version, update step and time locally. These checks work independently of Firebase choices. Shotidy does not send screenshots, recognized text or cleanup selections for updates.</p>
+    </section>
+    <section aria-labelledby="android"><h2 id="android">Android text-recognition diagnostics</h2>
+      <p>Google ML Kit can send technical data to Google independently of the optional Firebase settings below. This includes app and device information, per-installation identifiers, recognition performance, API configuration, feature events, and error codes. Google uses these metrics to operate, maintain, and improve ML Kit and detect misuse. They do not include the screenshot image or recognized text.</p>
+      <p>See <a href="https://developers.google.com/ml-kit/terms">ML Kit’s privacy information</a> and <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a>. ML Kit reports encrypted transmission for this technical data. There is no separate control for ML Kit metrics. Revoking photo permission stops future library analysis. It does not request deletion of metrics already processed by Google.</p>
+    </section>
+    <section aria-labelledby="firebase"><h2 id="firebase">Optional usage data and crash reports</h2>
+      <p>When you first open Shotidy, both switches are off. You can decline both or turn on either service independently. Change your choices at any time in Settings → Privacy center. These choices do not change photo permissions or access to any feature.</p>
+      <ul>
+        <li><strong>Analytics</strong> helps us understand which features work well. Google Analytics for Firebase receives app and session events, feature use, approximate counts of photos scanned and items reviewed for cleanup, and the outcome of cleanup. Google can derive a general location from your IP address.</li>
+        <li><strong>Crashlytics</strong> helps us diagnose crashes and technical problems. Google Firebase receives diagnostic information such as stack traces, exception types, operating system and app versions, and device state. When both options are on, recent events can appear in a crash report.</li>
+      </ul>
+      <p>These services use installation identifiers and technical information about the app and device. Shotidy does not attach images, file names, media identifiers, recognized text or barcode values to these events or error reports. We do not use this data for advertising or cross-app tracking.</p>
+      <p>Turning a switch off stops new Shotidy submissions for that service. Restart Shotidy to apply the change to native crash collection. Turning a service off does not remove data already sent. Google handles Analytics data under its <a href="https://support.google.com/analytics/answer/7667196">retention settings</a>. Firebase retains crash traces and related identifiers for 90 days before beginning removal. See <a href="https://firebase.google.com/support/privacy">Firebase privacy and data handling</a>.</p>
+    </section>
+    <section aria-labelledby="cloud"><h2 id="cloud">Accounts and advertising</h2>
+      <p>Shotidy does not create an account, offer subscriptions or run ads. Firebase Authentication, Remote Config and cloud purchase verification are off in this build.</p>
+      <p>Android SDK diagnostics described above still apply. Store download records and any operating-system diagnostics are handled separately by Apple, Google or Huawei according to your device settings.</p>
+    </section>
+    <section aria-labelledby="choices"><h2 id="choices">Your choices</h2>
+      <ul>
+        <li><strong>Photo access:</strong> allow full, selected-photo, or no access where your operating system supports those choices. Change access in system settings at any time.</li>
+        <li><strong>Cleanup:</strong> review each suggestion and confirm with the device. No suggestion deletes a photo on its own.</li>
+        <li><strong>Reminders:</strong> monthly notifications are local and optional. Disable them in Shotidy Settings or system notification settings.</li>
+        <li><strong>Local data:</strong> clear Android app storage or delete the iOS app to remove app-held settings and scan records. This does not undo a photo-library cleanup.</li>
+      </ul>
+    </section>
+    <section aria-labelledby="website"><h2 id="website">This website and support</h2>
+      <p>These pages use local assets and system fonts. They contain no analytics, advertising, contact form, or email signup. A website hosting provider may process request information such as your IP address and browser details to deliver and secure the pages. For information about website request records or a related privacy request, contact Shotidy support at <!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off-->.</p>
+      <p>When you contact support, share only the details needed to explain the issue. Do not send private images, receipt contents, verification codes, or payment-card details.</p>
+    </section>
+    <section aria-labelledby="retention"><h2 id="retention">Retention and deletion</h2>
+      <p>App-held scan records and settings remain until pruned, cleared, or removed with the app. Device backups may retain copies according to your platform backup settings. ML Kit metrics are handled under Google’s privacy terms; Shotidy does not operate a separate store of those metrics or promise a developer-controlled deletion period for them.</p>
+      <p>This version has no Shotidy server account to delete. See <a href="delete-data.html">Delete data</a> for local steps and the distinction between removing app data and deleting photographs.</p>
+    </section>
+    <section aria-labelledby="contact"><h2 id="contact">Shotidy support and privacy contact</h2>
+      <p>For questions, complaints or requests to access, copy, correct or delete personal information, contact Buhane Information Technologies at <!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off-->. Product information is available at <a href="https://buhane.com.tr/shotidy/">buhane.com.tr/shotidy</a>.</p>
+      <p>We will update the date and text of this policy when Shotidy’s data practices change. Please include “Shotidy privacy” in the subject of a privacy request so it can be directed appropriately.</p>
+    </section>
+
+    </article>
+    <hr />
+    <article id="zh-CN" lang="zh-Hans">
+      <h1>隐私政策</h1>
+      <p><strong>Shotidy: Screenshot Cleaner</strong><br />开发者：Buhane Information Technologies<br />华为应用市场账号：Cosmic Meta Digital<br />联系邮箱：<!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--></p>
+      <p class="updated">更新日期：2026 年 12 月 26 日</p>
+      <p class="lede">Shotidy 在您的设备上比较您授权访问的照片和截屏。扫描不会删除照片。只有您选择照片并在系统提示中确认后，才会执行清理。</p>
+      <section>
+        <h2>首次使用和您的选择</h2>
+        <p>本政策适用于 Android 和 iOS 版 Shotidy。无需注册或登录。应用不含广告、订阅或应用内购买。</p>
+        <p>在首次启动时显示隐私弹窗的华为应用市场版本中，您可以先离线阅读本政策。选择“不同意”后，应用将关闭，不会扫描、请求权限或初始化 ML Kit 和 Firebase。选择“同意”后，应用在本机保存您的选择。照片权限、使用情况分析和崩溃报告需另行选择。</p>
+      </section>
+      <section>
+        <h2>照片和截屏如何处理</h2>
+        <p>只有您主动开始扫描时，应用才会请求照片访问权限。您可以拒绝、允许访问全部照片，或在系统支持时仅选择部分照片。拒绝后无法扫描相册。您可以随时在系统设置中更改权限。1.1.0 版仅扫描截屏，1.2.0 起也可扫描相机照片、下载的图片和其他授权图片。不会扫描视频。</p>
+        <p>应用在设备上读取照片、缩略图、本地标识符、日期、大小、尺寸和收藏状态，用于查找重复或相似照片并保护重要项目。iOS 上经编辑的照片、实况照片和连拍照片仅用本地预览进行比较，并受到保护。仅对符合条件的截屏使用 Apple Vision（iOS）或 Google ML Kit（Android）在本机识别文字和条码。</p>
+        <p>Shotidy 不会将照片、缩略图、截屏、识别文字或条码内容上传至开发者或识别服务的服务器。系统或相册服务可能依照您的云同步设置另行下载或同步照片。</p>
+      </section>
+      <section>
+        <h2>本地保存和删除</h2>
+        <p>为避免重复扫描，应用在本机保存照片标识符、修改日期、大小、图像指纹、分类、置信度、保护标记、判断原因及您的选择。应用还保存语言、安全设置、提醒偏好及最近一次清理的时间、数量和大小。扫描索引不保存识别文字。原图保留在系统相册中。</p>
+        <p>后续扫描会清理已无法访问的项目记录。您可在隐私中心重置本地分析。在 Android 系统设置中清除 Shotidy 的应用存储空间，或在 iOS 上删除应用，可移除本地记录和设置，并撤回保存在本机的同意。此操作不会删除相册照片，也不能恢复已清理的照片。系统备份可能按您的设置保留副本。</p>
+        <p>每月提醒由本机安排。只有您启用时才会请求通知权限。您可以在应用设置或系统通知设置中关闭提醒。</p>
+      </section>
+      <section>
+        <h2>第三方服务和技术数据</h2>
+        <p><strong>应用商店更新。</strong>启动时，华为应用市场更新服务（Update SDK）、Google Play 或 Apple 可使用应用标识、版本、网络和设备信息检查更新。iOS 还会提供商店地区。应用在本机记录最近提示的版本、步骤和时间，以免重复提示。更新检查不会发送照片、识别文字或清理选择。</p>
+        <p><strong>Google ML Kit（Android）。</strong>文字和条码在本机识别。为维护服务、优化性能和防止滥用，SDK 可能加密发送应用和设备信息、安装标识符、识别性能、接口配置、功能事件和错误代码给 Google。这些技术指标不含图片或识别结果，独立于 Firebase，没有单独的开关。撤销照片权限会停止后续相册分析。技术指标由 Google 按其政策处理和保存。参阅 <a href="https://developers.google.com/ml-kit/terms?hl=zh-cn">ML Kit 条款</a>和 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私政策</a>。</p>
+        <p><strong>Google Firebase（可选）。</strong>两个开关默认关闭。您可在设置中的隐私中心（Privacy center）分别开启或关闭，拒绝不会影响扫描和清理。服务使用安装标识符及应用和设备信息。开发者不会附加图片、文件名、相册标识符、识别文字或条码内容，也不会将这些数据用于广告或跨应用跟踪。</p>
+        <ul>
+          <li>使用情况分析（Analytics）记录会话、功能使用、扫描和清理的大致数量及结果，帮助改进功能。Google 可通过 IP 地址推断大致地区。保留期限取决于 <a href="https://support.google.com/analytics/answer/7667196?hl=zh-Hans">Google Analytics 保留设置</a>。</li>
+          <li>崩溃报告（Crashlytics）收集错误类型、调用堆栈、系统和应用版本、设备状态等，用于排查故障。两个开关均开启时，报告可包含近期事件。Firebase 保留崩溃记录和相关标识符 90 天后开始删除。</li>
+        </ul>
+        <p>关闭开关会停止新的相应报告。请重启应用使原生崩溃收集设置生效。关闭服务不会删除已提交的数据。详情见 <a href="https://firebase.google.com/support/privacy?hl=zh-cn">Firebase 隐私说明</a>。应用商店下载记录和系统诊断由相关平台另行处理。</p>
+      </section>
+      <section>
+        <h2>网站、个人信息权利与联系方式</h2>
+        <p>本网站不使用广告或分析工具。托管服务商可能为交付和保护页面处理 IP 地址和浏览器信息。您可以通过 <!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--> 联系开发者 Buhane Information Technologies，申请查阅、复制、更正或删除个人信息，撤回同意，提出问题或投诉。Shotidy 没有需要注销的服务器账号。</p>
+        <p>请仅提供处理请求所必需的信息，不要发送私人照片、收据内容、验证码或银行卡信息。信息处理方式发生变化时，我们会在本页更新政策和日期。</p>
+      </section>
+    </article>
+    <a href="#en" lang="en">English · Privacy policy</a>
+  </main>
+  <footer><p>Shotidy · Review before cleanup.<br /><!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--></p><nav aria-label="Footer"><a href="privacy.html" aria-current="page">Privacy</a><a href="support.html">Support</a><a href="delete-data.html">Delete data</a><a href="terms.html">Terms</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Remove local Shotidy scan records and settings, and understand what happens to your photographs." />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href="https://buhane.com.tr/shotidy/delete-data.html" />
+  <title>Delete data — Shotidy</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="legal.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Shotidy<span>Photo &amp; Screenshot Cleaner</span></a>
+    <nav aria-label="Information pages"><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="delete-data.html" aria-current="page">Delete data</a><a href="terms.html">Terms</a></nav>
+  </header>
+  <main id="main">
+    <h1>Delete data</h1>
+    <p class="updated">Shotidy 1.1.0 and 1.2.0 · Updated December 20, 2026</p>
+
+    <p class="lede">Shotidy does not create a server account. Scan records, settings, and cleanup history are held in app storage on your device.</p>
+    <section aria-labelledby="android"><h2 id="android">Android: clear local app data</h2>
+      <ol><li>Turn off the monthly reminder in Shotidy Settings if it is enabled.</li><li>Open your device Settings, find Apps, and choose Shotidy.</li><li>Open Storage (the wording varies by device) and choose Clear storage or Clear data. Uninstalling Shotidy also removes its app-held data under the platform’s rules.</li></ol>
+      <p>This resets Shotidy’s scan index, preferences, and local cleanup history. Your operating system may restore app data from a backup when reinstalling; manage cloud backups separately in device settings.</p>
+    </section>
+    <section aria-labelledby="ios"><h2 id="ios">iPhone or iPad: delete the app</h2>
+      <ol><li>Turn off the monthly reminder in Shotidy Settings if it is enabled.</li><li>Touch and hold Shotidy, select Remove App, and choose Delete App. You can also use Settings → General → iPhone Storage → Shotidy → Delete App.</li><li>Choose Delete App rather than Offload App if you want to remove its local documents and data.</li></ol>
+      <p>Device backups may retain earlier copies under your Apple account settings. Manage backups separately if you also want to remove those copies.</p>
+    </section>
+    <section aria-labelledby="photos"><h2 id="photos">Your photo library is separate</h2>
+      <p>Clearing Shotidy’s app data does not delete your original photos and screenshots, restore a completed cleanup, or empty the photo app’s trash. Recover or permanently remove photographs using the controls in your device’s photo app and its retention rules.</p>
+      <p>To stop future access without deleting the app, revoke Shotidy’s photo permission in system settings. To stop reminders, disable notifications or the monthly reminder setting.</p>
+    </section>
+    <section aria-labelledby="firebase"><h2 id="firebase">Optional Google Firebase data</h2>
+      <p>In Settings → Privacy center, turn off Analytics and Crashlytics separately. Restart the app to apply the change to native crash reporting. Resetting local analysis keeps your sharing choices. Clearing app storage or deleting the app does not erase data already sent to Google. See <a href="privacy.html#firebase">data types and retention</a> or contact us below for a privacy request.</p>
+    </section>
+    <section aria-labelledby="sdk"><h2 id="sdk">Android ML Kit metrics</h2>
+      <p>Google ML Kit may receive technical diagnostics and per-installation identifiers, without screenshot images or recognized text. Clearing Shotidy app data does not make a request to delete data already processed by Google. See <a href="https://policies.google.com/privacy">Google’s Privacy Policy</a> and the <a href="privacy.html#android">Shotidy privacy explanation</a>.</p>
+    </section>
+    <section aria-labelledby="requests"><h2 id="requests">Privacy requests and future accounts</h2>
+      <p>For questions about app-held data or a privacy request, email Shotidy support at <!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--> with “Shotidy privacy” in the subject. Do not attach private screenshots or recognized text.</p>
+      <p>There is no Shotidy server account or cloud photo archive to delete in this release. If a future version changes that, its privacy and deletion instructions will be updated before activation. Uninstalling an app does not cancel any separate store subscription.</p>
+    </section>
+
+  </main>
+  <footer><p>Shotidy · Review before cleanup.<br /><!--email_off--><a href="mailto:contact@cosmicmeta.ai">contact@cosmicmeta.ai</a><!--/email_off--></p><nav aria-label="Footer"><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="delete-data.html" aria-current="page">Delete data</a><a href="terms.html">Terms</a></nav></footer>
+</body>
+</html>
