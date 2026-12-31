@@ -22,7 +22,10 @@
         { slug: 'hive-due', name: 'Hive Due / Site Hesap', category: 'saas', icon: '/images/products/hive-due.png' },
         { slug: 'u2m', name: 'U2M URL Shortener', category: 'saas', icon: '/images/products/u2m.png' },
         { slug: 'mintropolis', name: 'Mintropolis', category: 'saas', icon: '/images/products/mintropolis.png' },
-        { slug: 'the-cosmic-meta', name: 'The Cosmic Meta', category: 'publication', icon: null }
+        { slug: 'the-cosmic-meta', name: 'The Cosmic Meta', category: 'publication', icon: null },
+        { slug: 'kryovant', name: 'The Kryovant', category: 'game', icon: '/images/products/kryovant.png' },
+        { slug: 'shotidy', name: 'Shotidy', category: 'app', icon: '/images/products/shotidy.png' },
+        { slug: 'buhane-works', name: 'Buhane Works', category: 'saas', icon: '/images/products/buhane-works.png' }
     ];
 
     const COPY = {
@@ -32,7 +35,7 @@
             games: 'Games',
             platforms: 'Platforms / Publications',
             kicker: 'Product network',
-            title: 'Fourteen available products, grouped by job.',
+            title: 'Seventeen available products, grouped by job.',
             summary: 'Open a Buhane product page first, then continue to the verified official destination from there.',
             category: {
                 app: 'App',
@@ -47,7 +50,7 @@
             games: 'Oyunlar',
             platforms: 'Platformlar / Yayınlar',
             kicker: 'Ürün ağı',
-            title: 'Yayındaki 14 ürün, işlerine göre gruplanır.',
+            title: 'Yayındaki 17 ürün, işlerine göre gruplanır.',
             summary: 'Önce Buhane ürün sayfasını açın; ardından doğrulanmış resmi adrese oradan geçin.',
             category: {
                 app: 'Uygulama',
@@ -528,6 +531,27 @@
         }
     }
 
+    function initWorksAnnouncement() {
+        const announcement = document.getElementById('works-announcement');
+        if (!announcement) return;
+        const key = 'buhane-works-announcement-20261225';
+        try {
+            if (sessionStorage.getItem(key)) return;
+        } catch (_) {
+            // Storage restrictions should not prevent ordinary navigation or dismissal.
+        }
+        const close = announcement.querySelector('.works-announcement-close');
+        const dismiss = () => { announcement.hidden = true; };
+        close.addEventListener('click', dismiss);
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !announcement.hidden) dismiss();
+        });
+        window.setTimeout(() => {
+            announcement.hidden = false;
+            try { sessionStorage.setItem(key, 'shown'); } catch (_) {}
+        }, 1000);
+    }
+
     function init() {
         initHeader();
         initMegaMenu();
@@ -536,6 +560,15 @@
         initProductFilters();
         animateCounters();
         initDetailProductMark();
+        initWorksAnnouncement();
+        if (['buhane.com.tr', 'www.buhane.com.tr'].includes(location.hostname)) {
+            const maya = document.createElement('script');
+            maya.src = 'https://app.buhaneworks.com/widget.js';
+            maya.referrerPolicy = 'no-referrer';
+            maya.dataset.key = 'f7d13b29-fa30-4b03-8e22-a67a9abc68c6';
+            maya.dataset.locale = document.documentElement.lang === 'tr' ? 'tr-TR' : 'en-US';
+            document.head.append(maya);
+        }
     }
 
     if (document.readyState === 'loading') {
