@@ -6,23 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 
-PRODUCT_IDS = (
-    "moodjot",
-    "vynix",
-    "swipe-slip",
-    "glow-spin",
-    "hive-due",
-    "astral-post",
-    "gridzle",
-    "hoskin",
-    "rulr",
-    "lastimo",
-    "the-cosmic-meta",
-    "u2m",
-    "mintropolis",
-    "leaselore",
-)
-
+# Insertion order is the expected display order in both languages.
 LOGO_PRODUCTS = {
     "moodjot": "MoodJot",
     "vynix": "Vynix",
@@ -34,9 +18,13 @@ LOGO_PRODUCTS = {
     "hoskin": "Hoşkin",
     "rulr": "RULR",
     "lastimo": "Lastimo",
+    "the-cosmic-meta": "The Cosmic Meta",
     "u2m": "U2M URL Shortener",
     "mintropolis": "Mintropolis",
     "leaselore": "LeaseLore",
+    "kryovant": "The Kryovant",
+    "shotidy": "Shotidy",
+    "buhane-works": "Buhane Works",
 }
 
 
@@ -105,7 +93,7 @@ class ProductCardLogoTests(unittest.TestCase):
         for locale in ("en", "tr"):
             with self.subTest(locale=locale):
                 cards = self.parse_cards(locale)
-                self.assertEqual(PRODUCT_IDS, tuple(card["product_id"] for card in cards))
+                self.assertEqual(list(LOGO_PRODUCTS), [card["product_id"] for card in cards])
 
                 cards_by_id = {card["product_id"]: card for card in cards}
                 for product_id, name in LOGO_PRODUCTS.items():
@@ -118,6 +106,8 @@ class ProductCardLogoTests(unittest.TestCase):
                         expected_src = f"images/products/{product_id}.png"
                         if locale == "tr":
                             expected_src = f"/{expected_src}"
+                        if product_id == "u2m":
+                            expected_src += "?v=20261230-brand"
                         self.assertEqual(expected_src, image.get("src"))
                         self.assertFalse((image.get("src") or "").startswith(("http://", "https://")))
                         expected_alt = f"{name} logo" if locale == "en" else f"{name} logosu"
@@ -126,17 +116,8 @@ class ProductCardLogoTests(unittest.TestCase):
                         self.assertEqual("56", image.get("height"))
                         self.assert_png_dimensions(product_id)
 
-                cosmic = cards_by_id["the-cosmic-meta"]
-                self.assertEqual([], cosmic["monograms"])
-                self.assertEqual([], cosmic["images"])
-                self.assertEqual(1, len(cosmic["unavailable"]))
-                fallback = cosmic["unavailable"][0]
-                self.assertEqual("true", fallback["attrs"].get("aria-hidden"))
-                self.assertNotIn("src", fallback["attrs"])
-                self.assertEqual("", "".join(fallback["text"]).strip())
-
     def test_no_product_monograms_remain(self) -> None:
-        for path in (*self.pages.values(), self.root / "styles.css"):
+        for path in (*self.pages.values(), *self.root.glob("styles*.css")):
             with self.subTest(path=path):
                 self.assertNotIn("product-monogram", path.read_text(encoding="utf-8"))
 

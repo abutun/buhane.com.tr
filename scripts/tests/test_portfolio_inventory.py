@@ -1,8 +1,9 @@
 from collections import Counter
+from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
-from urllib.parse import parse_qs, urlsplit
 
 
 class InventoryParser(HTMLParser):
@@ -12,6 +13,7 @@ class InventoryParser(HTMLParser):
         self.map_links = []
         self.map_labels = {}
         self.stylesheets = []
+        self.local_scripts = []
         self.hero_totals = []
         self.about_totals = []
         self.capture = None
@@ -34,6 +36,8 @@ class InventoryParser(HTMLParser):
                     self.map_labels[self.current_map][label] = ""
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.stylesheets.append(attrs["href"])
+        if tag == "script" and attrs.get("src", "").startswith("/"):
+            self.local_scripts.append(attrs["src"])
         if tag == "dt":
             self.capture = ("dt", self.hero_totals)
         elif "stat-number" in classes:
@@ -64,19 +68,22 @@ class PortfolioInventoryTests(unittest.TestCase):
             with self.subTest(locale=locale):
                 parser = InventoryParser()
                 parser.feed((root / page).read_text(encoding="utf-8"))
-                self.assertEqual(14, len(parser.cards))
+                self.assertEqual(17, len(parser.cards))
                 self.assertEqual(
-                    Counter(app=5, game=5, saas=3, publication=1),
+                    Counter(app=6, game=6, saas=4, publication=1),
                     Counter(parser.cards.values()),
                 )
                 self.assertEqual("saas", parser.cards["mintropolis"])
                 self.assertEqual("app", parser.cards["leaselore"])
-                self.assertEqual([14, 5, 5, 4], parser.hero_totals)
+                self.assertEqual([17, 6, 6, 5], parser.hero_totals)
                 self.assertEqual(parser.hero_totals, parser.about_totals)
-                self.assertEqual(14, len(parser.map_links))
-                self.assertEqual(14, len(set(parser.map_links)))
-                self.assertIn(base + "mintropolis/", parser.map_links)
-                self.assertIn(base + "leaselore/", parser.map_links)
+                self.assertEqual("game", parser.cards["kryovant"])
+                self.assertEqual("app", parser.cards["shotidy"])
+                self.assertEqual("saas", parser.cards["buhane-works"])
+                expected_links = [f"{base}{slug}/" for slug in parser.cards]
+                self.assertCountEqual(expected_links, parser.map_links)
+                for href in expected_links:
+                    self.assertTrue((root / href.lstrip("/") / "index.html").is_file(), href)
 
     def test_leaselore_map_tile_has_localized_name_and_app_label(self):
         root = Path(__file__).resolve().parents[2]
@@ -92,22 +99,33 @@ class PortfolioInventoryTests(unittest.TestCase):
                     parser.map_labels[href],
                 )
 
+    def assert_versioned_asset(self, path, name, extension):
+        self.assertRegex(path, rf"^/{name}\.[0-9a-f]{{12}}\.{extension}$")
+        asset = Path(__file__).resolve().parents[2] / path[1:]
+        self.assertTrue(asset.is_file(), path)
+        content = asset.read_bytes()
+        digest = sha256(content).hexdigest()[:12]
+        self.assertEqual(f"/{name}.{digest}.{extension}", path)
+        return content
+
     def test_homepages_use_the_same_versioned_shared_stylesheet(self):
         root = Path(__file__).resolve().parents[2]
-        versions = []
+        shared_assets = None
         for page in ("index.html", "tr/index.html"):
             with self.subTest(page=page):
                 parser = InventoryParser()
                 parser.feed((root / page).read_text(encoding="utf-8"))
-                stylesheets = [
-                    urlsplit(href) for href in parser.stylesheets
-                    if urlsplit(href).path.lstrip("/") == "styles.css"
-                ]
-                self.assertEqual(1, len(stylesheets))
-                version = parse_qs(stylesheets[0].query).get("v")
-                self.assertTrue(version, "Refresh the CSS URL when the product-map layout changes")
-                versions.append(version)
-        self.assertEqual(versions[0], versions[1])
+                self.assertEqual(1, len(parser.stylesheets), parser.stylesheets)
+                self.assertEqual(1, len(parser.local_scripts), parser.local_scripts)
+                assets = (parser.stylesheets[0], parser.local_scripts[0])
+                if shared_assets is None:
+                    shared_assets = assets
+                self.assertEqual(shared_assets, assets)
+                css = self.assert_versioned_asset(assets[0], "styles", "css")
+                self.assert_versioned_asset(assets[1], "script", "js")
+                imports = re.findall(r"""@import\s+url\(["']?(/tokens[^"')]+)["']?\)""", css.decode())
+                self.assertEqual(1, len(imports), imports)
+                self.assert_versioned_asset(imports[0], "tokens", "css")
 
 
 if __name__ == "__main__":
