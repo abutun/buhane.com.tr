@@ -1,0 +1,9 @@
+# Shotidy responsive review
+
+On 28 December 2026 the CosmicMeta buhane-www command published only the Shotidy landing page, support page, stylesheet and browser script. The versioned script and stylesheet served the same bytes as the reviewed files. All 29 public addresses returned HTTP 200 before and after. The three legal pages, shared legal styles, store URLs, app data and policy supplied to the app did not change.
+
+At 844 × 390 the previous dialog had 399 CSS pixels of content in a 310-pixel area. The short-screen menu now takes 190 pixels and all controls remain visible. Crossing to desktop closes the mobile dialog and moves focus to desktop navigation. At that same phone size all three badges originally started below the screen after following Download. They now end at 236 pixels. The FAQ support link stays 24 pixels below the heading even with all three answers open. The privacy rows and FAQ use the walkthrough grid. The lower links and phone feature list are aligned, and the store names in support stay together.
+
+Verified all five public pages in a Chromium-based browser at 320, 350, 375, 390, 430, 480, 481, 528, 600, 639, 640, 660, 680, 720, 768, 820, 912, 959, 960, 1024, 1180, 1280, 1440, 1668, 1920 and 2560 CSS pixels. Checked FAQ geometry closed and expanded, menu fit at 11 dimensions, badge visibility at 16 dimensions, narrow-screen support labels, English and Chinese policy navigation, keyboard menu focus, Escape, Enter and Space. No page overflow or console errors observed. The tests used simulated browser viewport sizes. No physical-device or Safari test was performed.
+
+All 66 website Python tests, 14 website Node tests and 2 Shotidy privacy tests passed. Local baseline and public checks are in build/web-release-1228/responsive in Shotidy. The web source in www matches the published files.

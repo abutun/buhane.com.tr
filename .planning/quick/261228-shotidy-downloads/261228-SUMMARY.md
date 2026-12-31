@@ -1,0 +1,9 @@
+# Shotidy store downloads
+
+Published on 28 December 2026 through the documented CosmicMeta website target for buhane.com.tr. The CLI transferred only three updated Shotidy files and six new assets. There were no deletions. The matching app source lives under apps/Shotidy/www. The previous subsite and verification results remain under apps/Shotidy/build/web-release-1228.
+
+The landing page links to the three stores from the opening section and #availability. Support links directly to all three stores as well. The landing page now uses Shotidy’s published icon and illustrated comparison and final review screens from the English coast campaign. The badges are local copies of the black English badges supplied by Apple Developer, Google Partner Marketing Hub and Huawei Consumer. The indexed English and Turkish portfolio pages already linked to the correct listings. No search settings or legal documents changed.
+
+The browser opened all three public Shotidy listings from https://buhane.com.tr/shotidy/ and confirmed the title Shotidy: Screenshot Cleaner for Apple ID 6849626924, Google Play com.buhane.screensweep and AppGallery C120362715. Confirmed the download navigation, all six landing links and three support links. Tested twelve widths from 320 to 1440 CSS pixels locally, then phone, tablet and desktop sizes on the live site.
+
+All 66 Python and 14 Node site tests and both app privacy checks passed. Compared 23 public paths before and 29 after release with 200 responses and expected content types. Only the three intended pages and stylesheet entries combined changed, plus the six added assets. The previous unversioned stylesheet was still cached at the edge. The landing page uses styles.css?v=20261228, verified byte-for-byte against the new stylesheet. The public policy and all adjacent pages were unchanged after normalizing CDN injections.
