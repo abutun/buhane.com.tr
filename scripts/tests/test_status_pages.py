@@ -1,8 +1,11 @@
 from html.parser import HTMLParser
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+import threading
 import unittest
+from urllib.request import urlopen
 
-from scripts.preview_status import valid_query
+from scripts.preview_status import PreviewHandler, valid_query
 
 
 class PageParser(HTMLParser):
@@ -41,9 +44,18 @@ class StatusPageTests(unittest.TestCase):
                 self.assertEqual([canonical], [item["href"] for item in parser.links if item.get("rel") == "canonical"])
                 self.assertEqual({"en", "tr", "x-default"}, {item["hreflang"] for item in parser.links if item.get("rel") == "alternate"})
                 self.assertEqual("module", parser.scripts[0]["type"])
+                self.assertEqual(".js", Path(parser.scripts[0]["src"].split("?", 1)[0]).suffix)
+                self.assertTrue((root / parser.scripts[0]["src"].split("?", 1)[0].lstrip("/")).is_file())
                 pages.append(parser)
         self.assertEqual(pages[0].ids, pages[1].ids)
         self.assertEqual(pages[0].scripts, pages[1].scripts)
+
+    def test_browser_module_import_uses_javascript_extension(self):
+        root = Path(__file__).resolve().parents[2]
+        client = (root / "status/status.js").read_text(encoding="utf-8")
+        self.assertIn("from './model.js?", client)
+        self.assertNotIn(".mjs", client)
+        self.assertTrue((root / "status/model.js").is_file())
 
     def test_homepages_link_to_localized_status(self):
         root = Path(__file__).resolve().parents[2]
@@ -55,6 +67,37 @@ class StatusPageTests(unittest.TestCase):
             self.assertTrue(valid_query(query), query)
         for query in ("days=31", "days=0", "page=1001", "size=101", "days=1&days=30", "url=https://example.com", "monitorId=../../secrets", "size=-1"):
             self.assertFalse(valid_query(query), query)
+
+
+class StrictMimePreviewTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), PreviewHandler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.origin = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_preview_mirrors_production_mjs_mime(self):
+        handler = object.__new__(PreviewHandler)
+        self.assertEqual("application/octet-stream", handler.guess_type("unsupported.mjs"))
+
+    def test_localized_module_graph_has_javascript_mime_under_nosniff(self):
+        for route in ("/status/", "/tr/status/"):
+            with self.subTest(route=route):
+                with urlopen(self.origin + route, timeout=3) as response:
+                    parser = PageParser()
+                    parser.feed(response.read().decode("utf-8"))
+                for asset in (parser.scripts[0]["src"], "/status/model.js?v=20261008-mimefix"):
+                    with urlopen(self.origin + asset, timeout=3) as response:
+                        self.assertIn(response.headers.get_content_type(), {"text/javascript", "application/javascript"})
+                        self.assertEqual("nosniff", response.headers.get("X-Content-Type-Options"))
+                        self.assertTrue(response.read())
 
 
 if __name__ == "__main__":

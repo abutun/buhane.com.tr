@@ -47,6 +47,27 @@ EXPECTED_PRODUCTS = {
     "mintropolis": "https://mintropolis.io/#product",
     "leaselore": "https://leaselore.com/#product",
 }
+# Hub-owned product detail pages added in the December refresh. Shotidy is a
+# product under the company origin and the other two have independent release
+# owners. Keep their page contract here without claiming source validation or
+# unique-origin ownership of their separate deploy surfaces in this registry.
+HUB_PRODUCT_ADDITIONS = {
+    "kryovant": {"preferred_origin": "https://thekryovant.com/", "product_entity_id": "https://thekryovant.com/#product", "schema_type": "VideoGame"},
+    "shotidy": {"preferred_origin": "https://buhane.com.tr/shotidy/", "product_entity_id": "https://buhane.com.tr/shotidy/#product", "schema_type": "SoftwareApplication"},
+    "buhane-works": {
+        "preferred_origin": "https://buhaneworks.com/",
+        "product_entity_id": "https://buhaneworks.com/#product",
+        "schema_type": "SoftwareApplication",
+        "store_urls": [
+            "https://apps.apple.com/app/id6850405567",
+            "https://play.google.com/store/apps/details?id=com.buhaneworks.mobile",
+        ],
+    },
+}
+HUB_PRODUCT_ENTITIES = {
+    **EXPECTED_PRODUCTS,
+    **{slug: product["product_entity_id"] for slug, product in HUB_PRODUCT_ADDITIONS.items()},
+}
 BUHANE_PRODUCT_SLUGS = tuple(EXPECTED_PRODUCTS)
 PROPERTY_CONTEXTUAL_LINK_CONTRACTS = {
     "buhane": BUHANE_PRODUCT_SLUGS,
@@ -883,25 +904,22 @@ class PortfolioValidator:
                 self._validate_public_route_contract(product_id, record, public_route_contract)
             self._validate_variants(product_id, record)
 
-        required_lastimo_exclusions = {
-            "history",
-            "statistics",
-            "analytics",
-            "past_logs",
-            "custom_trackers",
-            "past_date_correction",
-        }
+        # Lastimo 1.3.0 supports statistics based on a person's own entries.
+        # That does not substantiate any claims about external analytics.
+        required_features = {"history", "statistics", "past_logs", "custom_trackers", "past_date_correction"}
         lastimo = self.products.get("lastimo", {})
-        if not required_lastimo_exclusions.issubset(set(ensure_list(lastimo.get("excluded_claims")))):
+        verified = set(ensure_list(lastimo.get("verified_features")))
+        excluded = set(ensure_list(lastimo.get("excluded_claims")))
+        if required_features - verified or verified & excluded or "analytics" not in excluded:
             self.collector.add(
                 "REG.LASTIMO_TRUTH",
                 "lastimo",
                 "high",
-                "Lastimo excluded_claims omits one or more forbidden v1 capabilities",
+                "Lastimo registry conflicts with the reviewed 1.3.0 capabilities",
                 {
-                    "missing": sorted(
-                        required_lastimo_exclusions - set(ensure_list(lastimo.get("excluded_claims")))
-                    )
+                    "missing_features": sorted(required_features - verified),
+                    "conflicting_claims": sorted(verified & excluded),
+                    "missing_exclusions": sorted({"analytics"} - excluded),
                 },
             )
         cosmic = self.products.get("the-cosmic-meta", {})
@@ -1645,8 +1663,8 @@ class PortfolioValidator:
             return contract
 
         detail_routes = {
-            route: EXPECTED_PRODUCTS[slug]
-            for slug in BUHANE_PRODUCT_SLUGS
+            route: entity
+            for slug, entity in HUB_PRODUCT_ENTITIES.items()
             for route in (f"/products/{slug}/", f"/tr/urunler/{slug}/")
         }
         contract.update(
@@ -1658,6 +1676,8 @@ class PortfolioValidator:
                     "/tr/urunler/",
                     "/status/",
                     "/tr/status/",
+                    "/resources/",
+                    "/tr/kaynaklar/",
                     *detail_routes,
                 ],
                 "robots_url": "https://buhane.com.tr/robots.txt",
@@ -2255,10 +2275,10 @@ class PortfolioValidator:
                 return
 
             product_id = next(
-                (key for key, value in EXPECTED_PRODUCTS.items() if value == expected),
+                (key for key, value in HUB_PRODUCT_ENTITIES.items() if value == expected),
                 None,
             )
-            product_record = self.products.get(product_id or "", {})
+            product_record = self.products.get(product_id or "", HUB_PRODUCT_ADDITIONS.get(product_id or "", {}))
             expected_type = product_record.get("schema_type")
             expected_origin = product_record.get("preferred_origin")
             if expected_type and not any(

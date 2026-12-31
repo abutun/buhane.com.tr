@@ -514,14 +514,15 @@
       ],
       "verified_features": [
         "tunnel_navigation_gameplay",
-        "two_hundred_progressive_levels",
+        "five_hundred_progressive_levels",
+        "eight_difficulty_tiers",
         "portrait_and_landscape_play"
       ],
       "excluded_claims": [
         "fabricated_ratings",
         "fabricated_review_counts"
       ],
-      "claim_reviewed_at": "2026-08-11",
+      "claim_reviewed_at": "2026-12-31",
       "generation_model": "direct_static",
       "validation_commands": [],
       "dirty_path_exclusions": [
@@ -530,7 +531,7 @@
       "pending_source_rules": [],
       "external_status": "local_editable",
       "evidence_notes": [
-        "Store, support, and contact destinations await reviewed public evidence."
+        "The App Store listing for id6752439274, Google Play listing for com.cosmicmeta.games.swipeslip and shared LevelManager confirm 500 levels across eight difficulty tiers. The legacy blog URL remains unchanged."
       ]
     },
     "glow-spin": {
@@ -1518,7 +1519,10 @@
       ],
       "sitemap_url": "https://lastimo.app/sitemap.xml",
       "robots_url": "https://lastimo.app/robots.txt",
-      "store_urls": [],
+      "store_urls": [
+        "https://apps.apple.com/us/app/lastimo-last-time-tracker/id6794380100",
+        "https://play.google.com/store/apps/details?id=com.cosmicmeta.apps.lastimo"
+      ],
       "support_url": null,
       "contact_url": null,
       "publisher_entity_id": "https://buhane.com.tr/#organization",
@@ -1530,17 +1534,17 @@
         "six_default_preset_trackers",
         "plain_elapsed_time_answers",
         "log_current_time",
-        "hide_restore_and_delete_data"
-      ],
-      "excluded_claims": [
-        "history",
-        "statistics",
-        "analytics",
-        "past_logs",
+        "hide_restore_and_delete_data",
         "custom_trackers",
+        "history",
+        "past_logs",
+        "statistics",
         "past_date_correction"
       ],
-      "claim_reviewed_at": "2026-08-11",
+      "excluded_claims": [
+        "analytics"
+      ],
+      "claim_reviewed_at": "2026-12-31",
       "generation_model": "full_multilingual_generator",
       "validation_commands": [
         {
@@ -1579,7 +1583,8 @@
       "pending_source_rules": [],
       "external_status": "local_editable",
       "evidence_notes": [
-        "Public marketing must not describe any excluded v1 capability. Store, support, and contact destinations await reviewed evidence."
+        "The App Store listing for Lastimo 1.3.0 and the Google Play listing confirm custom trackers, history, stats and date correction. Six default trackers remain available.",
+        "In-app stats describe the user’s own entries. No claims about external analytics, retention or sync are inferred."
       ]
     },
     "the-cosmic-meta": {
@@ -1803,6 +1808,7 @@
       "sitemap_url": null,
       "robots_url": "https://leaselore.com/robots.txt",
       "store_urls": [
+        "https://apps.apple.com/tr/app/leaselore-home-reviews/id6818524323",
         "https://play.google.com/store/apps/details?id=com.buhane.leaselore"
       ],
       "support_url": "https://leaselore.com/support.html",
@@ -1815,15 +1821,15 @@
         "home_scores_and_confidence",
         "saved_home_shortlist",
         "review_moderation",
-        "android_google_play_release"
+        "android_google_play_release",
+        "public_ios_app_store_release"
       ],
       "excluded_claims": [
-        "public_ios_app_store_release",
         "complete_address_review_coverage",
         "fabricated_ratings_or_downloads",
         "guaranteed_housing_quality"
       ],
-      "claim_reviewed_at": "2026-10-02",
+      "claim_reviewed_at": "2026-12-31",
       "generation_model": "bundled_static",
       "validation_commands": [],
       "dirty_path_exclusions": [
@@ -1832,7 +1838,7 @@
       "pending_source_rules": [],
       "external_status": "local_editable",
       "evidence_notes": [
-        "Official https://leaselore.com/ and /support.html reviewed on 2026-10-02. Android is publicly available; iOS is an early-access request rather than an App Store release.",
+        "The official App Store listing for LeaseLore 1.2.0 and the existing Google Play listing confirm public releases on iOS and Android. Store visibility was checked without making a download or inferring availability in every region.",
         "The official Google Play destination returned the LeaseLore listing through a read-only HTTP request. No rating, download count or price was copied.",
         "Public landing and support pages list English, German, French, Spanish and Turkish. These are app/content language options, not verified separate localized website routes.",
         "The live homepage is more current than the local README's older England-first/four-language scope.",

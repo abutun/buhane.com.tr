@@ -18,6 +18,8 @@ from scripts.validate_portfolio import (
     APPROVED_COMMAND_CONTRACTS,
     APPROVED_SOURCE_ROOTS,
     FetchResult,
+    HUB_PRODUCT_ADDITIONS,
+    PageParser,
     PortfolioValidator,
     RequestBoundaryError,
     _PinnedHTTPSConnection,
@@ -501,14 +503,16 @@ class PortfolioValidatorTests(unittest.TestCase):
         )
         contract = validator._source_contract("buhane", manifest["properties"]["buhane"])
 
-        self.assertEqual(34, len(contract["canonical_routes"]))
+        self.assertEqual(42, len(contract["canonical_routes"]))
         self.assertIn("/status/", contract["canonical_routes"])
         self.assertIn("/tr/status/", contract["canonical_routes"])
+        self.assertIn("/resources/", contract["canonical_routes"])
+        self.assertIn("/tr/kaynaklar/", contract["canonical_routes"])
         self.assertEqual("https://buhane.com.tr/robots.txt", contract["robots_url"])
         self.assertEqual("https://buhane.com.tr/sitemap.xml", contract["sitemap_url"])
-        self.assertEqual(28, len(contract["product_detail_routes"]))
+        self.assertEqual(34, len(contract["product_detail_routes"]))
         self.assertEqual(
-            set(record["product_entity_id"] for record in manifest["products"].values()),
+            set(record["product_entity_id"] for record in (*manifest["products"].values(), *HUB_PRODUCT_ADDITIONS.values())),
             set(contract["product_detail_routes"].values()),
         )
         self.assertEqual(
@@ -888,6 +892,39 @@ class PortfolioValidatorTests(unittest.TestCase):
         report = self.validate(manifest)
         self.assertIn("SEC.PRIVATE_REGISTRY_EXPOSED", self.rules(report))
 
+    def test_verified_store_links_match_both_locales_and_product_schema(self) -> None:
+        records = {**self.base_manifest["products"], **HUB_PRODUCT_ADDITIONS}
+        for slug in ("lastimo", "leaselore", "buhane-works"):
+            record = records[slug]
+            expected = set(record["store_urls"])
+            self.assertEqual(2, len(expected))
+            for directory in ("products", "tr/urunler"):
+                with self.subTest(product=slug, directory=directory):
+                    page = self.repo_root / directory / slug / "index.html"
+                    parser = PageParser()
+                    parser.feed(page.read_text(encoding="utf-8"))
+                    parser.close()
+                    self.assertTrue(expected.issubset({link["href"] for link in parser.links}))
+                    product = next(
+                        node for raw in parser.json_ld_raw for node in json.loads(raw)["@graph"]
+                        if node.get("@id") == record["product_entity_id"]
+                    )
+                    self.assertEqual(expected, set(product["installUrl"]))
+                    self.assertTrue({"iOS", "Android"}.issubset(product["operatingSystem"]))
+
+    def test_lastimo_registry_rejects_stale_or_conflicting_claims(self) -> None:
+        for field, value, operation in (
+            ("verified_features", "custom_trackers", "remove"),
+            ("excluded_claims", "history", "append"),
+            ("excluded_claims", "analytics", "remove"),
+        ):
+            with self.subTest(field=field, value=value):
+                manifest = self.manifest()
+                claims = manifest["products"]["lastimo"][field]
+                getattr(claims, operation)(value)
+                report = self.validate(manifest, mode="registry", site="lastimo")
+                self.assertIn("REG.LASTIMO_TRUTH", self.rules(report))
+
     def test_lastimo_excluded_claim_is_fatal(self) -> None:
         manifest = self.manifest()
         record = self.configure_site(manifest, "lastimo", canonical_routes=["/"])
@@ -900,7 +937,7 @@ class PortfolioValidatorTests(unittest.TestCase):
                 canonical="https://lastimo.app/",
                 schema=self.product_schema(record),
                 body=(
-                    "<p>Review your history after each update.</p>"
+                    "<p>External analytics on your activities.</p>"
                     '<a href="https://buhane.com.tr/">A product by Buhane</a>'
                 ),
             ),

@@ -7,10 +7,10 @@ Static bilingual company website for Buhane Information Technologies. The site p
 | Metric | Value |
 |--------|-------|
 | Founded | 2018 |
-| Products launched | 14 |
-| Platforms and publications | 4 |
-| Apps | 5 |
-| Games | 5 |
+| Products launched | 17 |
+| Platforms and publications | 5 |
+| Apps | 6 |
+| Games | 6 |
 | Service areas | 3 |
 | Languages | English, Turkish |
 
@@ -24,6 +24,7 @@ Static bilingual company website for Buhane Information Technologies. The site p
 | THECOSMICMETA.com | https://thecosmicmeta.com/ | Public technology-and-culture publication in the Buhane portfolio. |
 | U2M.io | https://u2m.io/ | URL-shortening service with public API documentation and link statistics. |
 | Mintropolis | https://mintropolis.io/ | Public-beta NFT discovery platform with city Embassies, free Passport stamps and official collection drops. |
+| Buhane Works | https://buhaneworks.com/ | AI assistants and reviewable voice, inbox and repetitive business workflows. |
 
 ### Apps
 
@@ -33,7 +34,8 @@ Static bilingual company website for Buhane Information Technologies. The site p
 | Vynix | https://vynix.app/ | AI-assisted creation workflows for text, image, audio, and video in one mobile application. |
 | AstralPost | https://astralpost.app/ | Ritual journaling app for cosmic reflections and anonymous connection. |
 | Lastimo | https://lastimo.app/ | Private factual tracker for remembering the last time something happened. |
-| LeaseLore | https://leaselore.com/ | Address-level resident reviews, home scores and saved homes. Android available on Google Play; iOS early-access requests open. |
+| LeaseLore | https://leaselore.com/ | Address-level resident reviews, home scores and saved homes. Available on iOS and Android; store availability can vary by region. |
+| Shotidy | https://buhane.com.tr/shotidy/ | On-device duplicate and similar photo/screenshot review; deletion requires confirmation. |
 
 ### Games
 
@@ -44,12 +46,13 @@ Static bilingual company website for Buhane Information Technologies. The site p
 | Swipe Slip | https://swipeslip.app/ | Fast-paced tunnel runner focused on precision and timing. |
 | Hoşkin | https://hoskin.app/ | Traditional card game with offline bot play, online quick tables, and private rooms. |
 | RULR | https://rulr.lol/ | Browser game of fictional country thrones, public challenges, and leaderboards. |
+| The Kryovant | https://thekryovant.com/ | Science-fiction space action, ship progression and missions. |
 
 ## Services
 
-- Product and software design
-- AI-assisted experiences
-- SaaS and digital infrastructure
+- AI consulting and strategy
+- AI integration and automation
+- AI-powered custom web, mobile and SaaS product development
 
 ## Project Structure
 
@@ -105,6 +108,11 @@ runtime secret is needed. The monitoring API shares the monitored server, so
 whole-server outages are not independently observed by this dashboard.
 
 Validation:
+
+Use Node.js 24 or newer for the JavaScript model tests. Browser ES modules use
+`.js` paths because the production host serves `.mjs` as `application/octet-stream`;
+module scripts require a JavaScript MIME type. The preview helper mirrors that
+strict MIME behavior and retains `X-Content-Type-Options: nosniff`.
 
 ```bash
 python3 -m unittest discover -s scripts/tests

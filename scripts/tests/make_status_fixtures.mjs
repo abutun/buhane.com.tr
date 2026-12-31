@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { utcDays } from '../../status/model.mjs';
+import { utcDays } from '../../status/model.js';
 
 // Only the explicitly launched fixture preview serves these generated test responses.
 const [directory, scenario = 'normal'] = process.argv.slice(2);

@@ -38,9 +38,15 @@ def valid_query(query):
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     fixture_dir = None
+    # Mirror the deployed host so .mjs cannot silently work only in local preview.
+    extensions_map = {**SimpleHTTPRequestHandler.extensions_map, ".mjs": "application/octet-stream"}
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        super().end_headers()
 
     def reply(self, code, body, content_type):
         self.send_response(code)

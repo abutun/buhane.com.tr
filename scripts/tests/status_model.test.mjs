@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {
     normalizeOverview, normalizeMonitor, normalizeDetail, normalizeIncidents,
     filteredMonitors, utcDays, isStale, chartSegments, number
-} from '../../status/model.mjs';
+} from '../../status/model.js';
 
 const generatedAt = '2026-10-08T14:00:00Z';
 function payload(days = 30, total = 54) {
